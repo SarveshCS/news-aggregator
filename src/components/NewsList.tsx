@@ -1,10 +1,12 @@
 // Grid layout for news cards
 import NewsCard from "./NewsCard";
+import { HiOutlineInboxStack } from "react-icons/hi2";
 
 interface NewsItem {
   id: number;
   title: string;
   description: string;
+  url: string | null;
   source: string;
   image: string | null;
   category: string;
@@ -15,16 +17,18 @@ interface NewsItem {
 export default function NewsList({ articles }: { articles: NewsItem[] }) {
   if (articles.length === 0) {
     return (
-      <p className="py-12 text-center text-zinc-500">
-        No articles found. Try fetching news first.
-      </p>
+      <div className="flex flex-col items-center py-16 text-center">
+        <HiOutlineInboxStack className="mb-3 text-4xl text-zinc-300 dark:text-zinc-600" />
+        <p className="text-zinc-500">No articles found.</p>
+        <p className="mt-1 text-sm text-zinc-400">Try fetching news or change the filter.</p>
+      </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {articles.map((article) => (
-        <NewsCard key={article.id} {...article} />
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article, i) => (
+        <NewsCard key={article.id} {...article} priority={i === 0} />
       ))}
     </div>
   );

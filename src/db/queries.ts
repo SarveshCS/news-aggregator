@@ -5,10 +5,12 @@ export interface NewsItem {
   id: number;
   title: string;
   description: string;
+  url: string | null;
   source: string;
   image: string | null;
   category: string;
   tags: string[];
+  content_hash: string;
   published_at: string;
 }
 
@@ -19,14 +21,15 @@ export async function insertNews(
   let inserted = 0;
   for (const item of items) {
     try {
-      await db`
-        INSERT INTO news (title, description, source, image, category, tags, published_at)
-        VALUES (${item.title}, ${item.description}, ${item.source}, ${item.image}, ${item.category}, ${item.tags}, ${item.published_at})
-        ON CONFLICT (title) DO NOTHING
+      const result = await db`
+        INSERT INTO news (title, description, url, source, image, category, tags, content_hash, published_at)
+        VALUES (${item.title}, ${item.description}, ${item.url}, ${item.source}, ${item.image}, ${item.category}, ${item.tags}, ${item.content_hash}, ${item.published_at})
+        ON CONFLICT (content_hash) DO NOTHING
+        RETURNING id
       `;
-      inserted++;
+      if (result.length > 0) inserted++;
     } catch {
-      // skip duplicates or errors
+      // skip errors
     }
   }
   return inserted;
@@ -79,4 +82,12 @@ export async function getConflictNews(limit = 10): Promise<NewsItem[]> {
     ORDER BY published_at DESC
     LIMIT ${limit}
   ` as unknown as NewsItem[];
+}
+
+export async function getArticleById(id: number): Promise<NewsItem | null> {
+  const db = sql();
+  const rows = await db`
+    SELECT * FROM news WHERE id = ${id} LIMIT 1
+  ` as unknown as NewsItem[];
+  return rows[0] ?? null;
 }

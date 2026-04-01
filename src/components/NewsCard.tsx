@@ -1,12 +1,20 @@
 // Single news article card
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+
 interface NewsCardProps {
+  id: number;
   title: string;
   description: string;
+  url: string | null;
   source: string;
   image: string | null;
   category: string;
   tags: string[];
   published_at: string;
+  priority?: boolean;
 }
 
 function timeAgo(dateStr: string): string {
@@ -21,6 +29,7 @@ function timeAgo(dateStr: string): string {
 }
 
 export default function NewsCard({
+  id,
   title,
   description,
   source,
@@ -28,17 +37,38 @@ export default function NewsCard({
   category,
   tags,
   published_at,
+  priority = false,
 }: NewsCardProps) {
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
-      {image && (
-        <div className="aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
-          <img
+    <Link
+      href={`/article/${id}`}
+      className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition-all hover:shadow-lg hover:-translate-y-0.5 cursor-pointer dark:border-zinc-800 dark:bg-zinc-900"
+    >
+      {image && !imgError ? (
+        <div className="relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+          {!imgLoaded && (
+            <div className="absolute inset-0 animate-pulse bg-zinc-200 dark:bg-zinc-700" />
+          )}
+          <Image
             src={image}
             alt={title}
-            className="h-full w-full object-cover"
-            loading="lazy"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className={`object-cover transition-opacity duration-300 ${
+              imgLoaded ? "opacity-100" : "opacity-0"
+            }`}
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            onLoad={() => setImgLoaded(true)}
+            onError={() => setImgError(true)}
           />
+        </div>
+      ) : (
+        <div className="flex aspect-video w-full items-center justify-center bg-zinc-50 dark:bg-zinc-800/50">
+          <span className="text-xs uppercase tracking-widest text-zinc-400">{category}</span>
         </div>
       )}
       <div className="flex flex-1 flex-col gap-2 p-4">
@@ -47,10 +77,10 @@ export default function NewsCard({
             {category}
           </span>
           <span>{source}</span>
-          <span>·</span>
-          <time>{timeAgo(published_at)}</time>
+          <span>&middot;</span>
+          <time suppressHydrationWarning>{timeAgo(published_at)}</time>
         </div>
-        <h3 className="text-base font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
+        <h3 className="text-base font-semibold leading-snug text-zinc-900 group-hover:text-blue-700 dark:text-zinc-100 dark:group-hover:text-blue-400">
           {title}
         </h3>
         <p className="line-clamp-3 text-sm text-zinc-600 dark:text-zinc-400">
@@ -69,6 +99,6 @@ export default function NewsCard({
           </div>
         )}
       </div>
-    </article>
+    </Link>
   );
 }

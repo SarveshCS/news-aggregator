@@ -17,14 +17,18 @@ export async function initDatabase() {
   await db`
     CREATE TABLE IF NOT EXISTS news (
       id SERIAL PRIMARY KEY,
-      title TEXT NOT NULL UNIQUE,
+      title TEXT NOT NULL,
       description TEXT,
+      url TEXT,
       source TEXT,
       image TEXT,
       category TEXT DEFAULT 'general',
       tags TEXT[] DEFAULT '{}',
+      content_hash TEXT NOT NULL UNIQUE,
       published_at TIMESTAMPTZ DEFAULT NOW(),
       created_at TIMESTAMPTZ DEFAULT NOW()
     )
   `;
+  // Add url column to existing tables that predate this field
+  await db`ALTER TABLE news ADD COLUMN IF NOT EXISTS url TEXT`;
 }

@@ -1,6 +1,7 @@
 // Archive page — time-based news browsing
 "use client";
 import { useState, useEffect } from "react";
+import { HiArrowPath } from "react-icons/hi2";
 import NewsList from "@/components/NewsList";
 
 type Range = "today" | "30days" | "year";
@@ -15,6 +16,7 @@ interface NewsItem {
   id: number;
   title: string;
   description: string;
+  url: string | null;
   source: string;
   image: string | null;
   category: string;
@@ -51,7 +53,7 @@ export default function ArchivePage() {
           <button
             key={r.value}
             onClick={() => changeRange(r.value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
               range === r.value
                 ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
                 : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-700"
@@ -63,7 +65,10 @@ export default function ArchivePage() {
       </div>
 
       {loading ? (
-        <p className="py-12 text-center text-zinc-500">Loading...</p>
+        <div className="flex flex-col items-center py-16 text-center">
+          <HiArrowPath className="mb-3 animate-spin text-3xl text-zinc-400" />
+          <p className="text-zinc-500">Loading articles...</p>
+        </div>
       ) : (
         <NewsList articles={articles} />
       )}
