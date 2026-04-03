@@ -1,4 +1,3 @@
-// Grid layout for news cards
 import NewsCard from "./NewsCard";
 import { HiOutlineInboxStack } from "react-icons/hi2";
 

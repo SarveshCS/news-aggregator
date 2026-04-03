@@ -1,4 +1,3 @@
-// GET /api/news/archive — returns time-filtered news
 import { NextRequest } from "next/server";
 import { getArchiveNews } from "@/db/queries";
 

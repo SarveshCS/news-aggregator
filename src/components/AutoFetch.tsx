@@ -1,4 +1,3 @@
-// Auto-fetches news on first visit if database is empty
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { HiArrowPath } from "react-icons/hi2";
@@ -14,7 +13,6 @@ export default function AutoFetch({ hasNews }: { hasNews: boolean }) {
         .then(async (res) => {
           if (!res.ok) throw new Error("Auto fetch failed");
           const data = await res.json();
-          // Reload only if we actually stored data; avoids refresh loops on failures.
           if ((data?.stored ?? 0) > 0) {
             window.location.reload();
             return;

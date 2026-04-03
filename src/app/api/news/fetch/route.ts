@@ -1,4 +1,3 @@
-// POST /api/news/fetch — triggers RSS fetch, deduplication, and storage
 import { fetchAllFeeds } from "@/lib/rss";
 import { deduplicateArticles } from "@/lib/dedupe";
 import { insertNews } from "@/db/queries";

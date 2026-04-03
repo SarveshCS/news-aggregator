@@ -1,4 +1,3 @@
-// Archive page — time-based news browsing
 "use client";
 import { useState, useEffect } from "react";
 import { HiArrowPath } from "react-icons/hi2";

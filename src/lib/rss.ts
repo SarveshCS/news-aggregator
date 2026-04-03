@@ -1,9 +1,7 @@
-// RSS feed fetching and normalization
 import Parser from "rss-parser";
 import { assignTags } from "./tagging";
 import { generateHash } from "./dedupe";
 
-// Configure parser to capture media namespace fields that carry images
 const parser = new Parser({
   customFields: {
     item: [
@@ -25,9 +23,7 @@ interface RawArticle {
   content_hash: string;
 }
 
-// All feeds tested on 2026-03-30 — verified working with good images + descriptions
 const FEEDS: { url: string; source: string; category: string }[] = [
-  // India (3 feeds — TOI: 43 items, Hindu: 60, HT: 100)
   {
     url: "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
     source: "Times of India",
@@ -43,7 +39,6 @@ const FEEDS: { url: string; source: string; category: string }[] = [
     source: "Hindustan Times",
     category: "india",
   },
-  // Global (2 feeds — BBC: 49 items, Guardian: 45)
   {
     url: "https://feeds.bbci.co.uk/news/world/rss.xml",
     source: "BBC World",
@@ -54,7 +49,6 @@ const FEEDS: { url: string; source: string; category: string }[] = [
     source: "The Guardian",
     category: "global",
   },
-  // Tech (2 feeds — Ars: 20 items, Wired: 50)
   {
     url: "https://feeds.arstechnica.com/arstechnica/index",
     source: "Ars Technica",
@@ -65,7 +59,6 @@ const FEEDS: { url: string; source: string; category: string }[] = [
     source: "Wired",
     category: "tech",
   },
-  // Business (2 feeds — Mint: 35 items, Bloomberg: 30)
   {
     url: "https://www.livemint.com/rss/markets",
     source: "Mint Markets",
@@ -76,7 +69,6 @@ const FEEDS: { url: string; source: string; category: string }[] = [
     source: "Bloomberg",
     category: "business",
   },
-  // Sports (2 feeds — ESPN: 100 items, TOI: 20)
   {
     url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml",
     source: "ESPNcricinfo",
@@ -92,17 +84,12 @@ const FEEDS: { url: string; source: string; category: string }[] = [
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function extractImage(item: any): string | null {
   try {
-    // 1. media:content (The Hindu, NYT, ESPNcricinfo, Ars Technica, etc.)
     if (item.mediaContent?.[0]?.["$"]?.url) return item.mediaContent[0]["$"].url;
-    // 2. media:thumbnail (BBC)
     if (item.mediaThumbnail?.["$"]?.url) return item.mediaThumbnail["$"].url;
-    // 3. enclosure (TOI, Hindustan Times, Wired, Bloomberg, etc.)
     if (item.enclosure?.url) return item.enclosure.url;
   } catch {
-    // ignore malformed media fields
   }
 
-  // 4. Fallback: extract from HTML content
   const desc = item.content || item["content:encoded"] || "";
   const match = desc.match(/<img[^>]+src="([^"]+)"/);
   return match ? match[1] : null;

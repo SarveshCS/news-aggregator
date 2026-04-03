@@ -1,4 +1,3 @@
-// Database query functions
 import { sql } from "./schema";
 
 export interface NewsItem {
@@ -29,7 +28,6 @@ export async function insertNews(
       `;
       if (result.length > 0) inserted++;
     } catch {
-      // skip errors
     }
   }
   return inserted;

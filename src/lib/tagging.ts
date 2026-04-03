@@ -1,4 +1,3 @@
-// Simple keyword-based tagging
 const TAG_RULES: Record<string, string[]> = {
   conflict: ["war", "attack", "military", "bomb", "missile", "battlefield", "troops", "conflict", "strike", "killed"],
   politics: ["election", "vote", "parliament", "minister", "government", "political", "congress", "senate", "policy"],

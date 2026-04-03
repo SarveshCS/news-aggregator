@@ -1,4 +1,3 @@
-// Category page — shows news filtered by category
 import NewsList from "@/components/NewsList";
 import { getLatestNews } from "@/db/queries";
 
@@ -30,7 +29,6 @@ export default async function CategoryPage({
   try {
     news = await getLatestNews(category, 50);
   } catch {
-    // DB not connected
   }
 
   return (

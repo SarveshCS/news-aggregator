@@ -1,4 +1,3 @@
-// Homepage — latest news with conflict section
 import NewsList from "@/components/NewsList";
 import FetchButton from "@/components/FetchButton";
 import AutoFetch from "@/components/AutoFetch";
@@ -14,10 +13,8 @@ export default async function Home() {
     news = await getLatestNews("all", 30);
     conflicts = await getConflictNews();
   } catch {
-    // DB not connected yet — show empty state
   }
 
-  // Remove conflict articles from the main list to avoid showing them twice
   const conflictIds = new Set(conflicts.map((c) => c.id));
   const mainNews = news.filter((n) => !conflictIds.has(n.id));
 

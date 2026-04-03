@@ -1,4 +1,3 @@
-// Database schema and initialization for Neon PostgreSQL
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 
 let _sql: NeonQueryFunction<false, false> | null = null;

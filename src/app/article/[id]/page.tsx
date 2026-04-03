@@ -1,4 +1,3 @@
-// Article detail page — full view of a single news item
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticleById } from "@/db/queries";
@@ -36,14 +35,12 @@ export default async function ArticlePage({
   try {
     article = await getArticleById(numId);
   } catch {
-    // DB error
   }
 
   if (!article) notFound();
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      {/* Back button */}
       <Link
         href="/"
         className="inline-flex cursor-pointer items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-white"
@@ -52,7 +49,6 @@ export default async function ArticlePage({
         Back to news
       </Link>
 
-      {/* Category + source */}
       <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
         <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium capitalize dark:bg-zinc-800">
           {article.category}
@@ -67,17 +63,14 @@ export default async function ArticlePage({
         </span>
       </div>
 
-      {/* Title */}
       <h1 className="text-2xl font-bold leading-snug text-zinc-900 dark:text-white sm:text-3xl">
         {article.title}
       </h1>
 
-      {/* Description */}
       <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
         {article.description}
       </p>
 
-      {/* Tags */}
       {article.tags.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {article.tags.map((tag) => (
@@ -91,7 +84,6 @@ export default async function ArticlePage({
         </div>
       )}
 
-      {/* Read original */}
       {article.url && (
         <a
           href={article.url}

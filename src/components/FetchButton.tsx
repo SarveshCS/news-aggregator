@@ -1,4 +1,3 @@
-// Fetch trigger button
 "use client";
 import { useState } from "react";
 import { HiArrowPath } from "react-icons/hi2";

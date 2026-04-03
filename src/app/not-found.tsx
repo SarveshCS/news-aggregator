@@ -1,4 +1,3 @@
-// Custom 404 page
 import Link from "next/link";
 import { HiOutlineExclamationTriangle } from "react-icons/hi2";
 

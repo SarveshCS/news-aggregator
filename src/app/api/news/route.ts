@@ -1,4 +1,3 @@
-// GET /api/news — returns latest news, optionally filtered by category
 import { NextRequest } from "next/server";
 import { getLatestNews, getConflictNews } from "@/db/queries";
 
